@@ -8,6 +8,12 @@ export const routes: Routes = [
   { path: '', component: Inicio },
   // ruta protegida: si no hay sesion, el guard abre el login
   { path: 'pedidos', component: Pedidos, canActivate: [MsalGuard] },
+  // catalogo de productos con carrito: al confirmar se crea un pedido
+  {
+    path: 'catalogo',
+    loadComponent: () => import('./catalogo/catalogo').then((m) => m.Catalogo),
+    canActivate: [MsalGuard]
+  },
   // solo Admin: administracion de colas, exchanges y bindings de RabbitMQ (carga diferida)
   {
     path: 'admin-rabbitmq',

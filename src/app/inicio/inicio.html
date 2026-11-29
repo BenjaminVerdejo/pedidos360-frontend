@@ -1,14 +1,55 @@
-<div class="card">
-  <h2>Bienvenido a Pedidos360</h2>
+<section class="hero">
+  <div class="texto">
+    <p class="eyebrow">Pedidos360 · Tienda de tecnología</p>
+    <h2>Tu tecnología favorita, con el pedido siempre a la vista</h2>
+    <p class="bajada">
+      Compra notebooks, smartphones, audio y accesorios. Cada pedido se procesa en segundo plano
+      y lo sigues en tiempo real, desde que lo confirmas hasta que llega a tus manos.
+    </p>
+    <div class="acciones">
+      @if (logueado) {
+        <a class="cta" routerLink="/catalogo">Ver catálogo</a>
+        <a class="cta secundaria" routerLink="/pedidos">Mis pedidos</a>
+      } @else {
+        <button class="cta" (click)="login()">Iniciar sesión para comprar</button>
+      }
+    </div>
+  </div>
+  <div class="vitrina" aria-hidden="true">
+    <span class="item i1">💻</span>
+    <span class="item i2">📱</span>
+    <span class="item i3">🎧</span>
+    <span class="item i4">⌚</span>
+  </div>
+</section>
 
-  @if (!logueado) {
-    <p>Para usar el sistema tienes que iniciar sesión con tu cuenta de Azure AD (botón arriba a la derecha).</p>
-  } @else {
-    <p>Sesión iniciada correctamente. Ya puedes ir a <strong>Pedidos</strong> o probar la conexión segura con el backend.</p>
-    <button (click)="probarBackend()">Probar conexión con el backend</button>
+<section class="beneficios">
+  <article class="card">
+    <span class="ico">⚡</span>
+    <h3>Analítica en tiempo real</h3>
+    <p>Cada compra viaja como evento por Apache Kafka y las métricas de ventas se actualizan solas.</p>
+  </article>
+  <article class="card">
+    <span class="ico">📨</span>
+    <h3>Procesamiento confiable</h3>
+    <p>Notificaciones, tickets y comprobantes se procesan con RabbitMQ, con reintentos y colas de fallidos.</p>
+  </article>
+  <article class="card">
+    <span class="ico">🔐</span>
+    <h3>Acceso seguro</h3>
+    <p>Inicias sesión con tu cuenta de Azure AD y cada llamada a la API viaja con tu token JWT.</p>
+  </article>
+</section>
 
+@if (logueado) {
+  <section class="card conexion">
+    <div>
+      <h3>Conexión segura con el backend</h3>
+      <p>Verifica que tu token es aceptado por la API.</p>
+    </div>
+    <button class="secundario" (click)="probarBackend()">Probar conexión</button>
     @if (respuesta()) {
-      <div [class]="respuesta().startsWith('Error') ? 'error' : 'ok'" style="margin-top: 14px">{{ respuesta() }}</div>
+      <div [class]="respuesta().startsWith('Error') ? 'error' : 'ok'" class="resultado">{{ respuesta() }}</div>
     }
-  }
-</div>
+  </section>
+}

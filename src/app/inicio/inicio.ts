@@ -1,12 +1,15 @@
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MsalService } from '@azure/msal-angular';
 import { HttpClient } from '@angular/common/http';
-import { API_URL } from '../config';
+import { API_SCOPE, API_URL } from '../config';
 
 @Component({
   selector: 'app-inicio',
   standalone: true,
-  templateUrl: './inicio.html'
+  imports: [RouterLink],
+  templateUrl: './inicio.html',
+  styleUrl: './inicio.css'
 })
 export class Inicio {
   private http = inject(HttpClient);
@@ -16,6 +19,10 @@ export class Inicio {
 
   get logueado(): boolean {
     return this.auth.instance.getAllAccounts().length > 0;
+  }
+
+  login() {
+    this.auth.loginRedirect({ scopes: [API_SCOPE] });
   }
 
   probarBackend() {
