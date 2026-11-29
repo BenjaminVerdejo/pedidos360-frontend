@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { MsalService } from '@azure/msal-angular';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { Inicio } from './inicio';
@@ -10,6 +11,7 @@ function configurar(cuentas: unknown[]) {
   TestBed.configureTestingModule({
     imports: [Inicio],
     providers: [
+      provideRouter([]),
       provideHttpClient(),
       provideHttpClientTesting(),
       { provide: MsalService, useValue: { instance: { getAllAccounts: () => cuentas } } }

@@ -1,3 +1,4 @@
+<p class="eyebrow">Seguimiento</p>
 <h2>Pedidos</h2>
 <p class="roles">
   Roles: {{ roles().length ? roles().join(', ') : 'sin roles asignados' }}
@@ -37,7 +38,7 @@
             <td>#{{ p.id }}</td>
             <td>{{ p.cliente.nombre }}</td>
             <td>{{ p.descripcion }}</td>
-            <td>${{ p.total }}</td>
+            <td><strong>{{ formato(p.total) }}</strong></td>
             <td><span [class]="'badge ' + (p.estado ?? '').toLowerCase()">{{ p.estado }}</span></td>
             <td class="acciones">
               @if (!esEstadoFinal(p.estado)) {
@@ -55,7 +56,7 @@
       </tbody>
     </table>
     @if (pedidos().length === 0) {
-      <div class="vacio">Aún no hay pedidos, crea el primero arriba.</div>
+      <div class="vacio">Aún no hay pedidos. Crea uno arriba o compra desde el Catálogo.</div>
     }
   </div>
 </div>

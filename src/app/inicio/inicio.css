@@ -1,0 +1,75 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  align-items: center;
+  background: linear-gradient(120deg, #ffffff 0%, #f3efff 60%, #fdf2f8 100%);
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  padding: 48px;
+  margin-bottom: 28px;
+  box-shadow: var(--sombra);
+}
+.hero h2 { font-size: 40px; line-height: 1.1; margin-bottom: 14px; }
+.bajada { color: var(--gris); font-size: 17px; line-height: 1.55; margin: 0 0 24px; max-width: 560px; }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+.cta {
+  display: inline-block;
+  background: var(--violeta);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(109, 40, 217, 0.28);
+}
+.cta:hover { background: var(--violeta-oscuro); }
+.cta.secundaria { background: white; color: var(--violeta); border: 1px solid #d8cdfb; box-shadow: none; }
+
+.vitrina { position: relative; height: 260px; }
+.item {
+  position: absolute;
+  font-size: 64px;
+  width: 112px;
+  height: 112px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  box-shadow: var(--sombra-alta);
+  animation: flotar 4s ease-in-out infinite;
+}
+.i1 { top: 10px; left: 20px; background: #dbeafe; }
+.i2 { top: 0; right: 30px; background: #ede9fe; animation-delay: 0.6s; }
+.i3 { bottom: 0; left: 70px; background: #fce7f3; animation-delay: 1.2s; }
+.i4 { bottom: 20px; right: 0; background: #d1fae5; animation-delay: 1.8s; }
+@keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .item { animation: none; } }
+
+.beneficios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.beneficios .card { margin: 0; }
+.beneficios p { color: var(--gris); margin: 0; line-height: 1.5; }
+.ico {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--violeta-suave);
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.conexion { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.conexion p { margin: 0; color: var(--gris); }
+.resultado { flex-basis: 100%; margin: 0; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding: 28px; }
+  .hero h2 { font-size: 30px; }
+  .vitrina { display: none; }
+  .beneficios { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,107 @@
+<section class="encabezado">
+  <div>
+    <p class="eyebrow">Tienda Pedidos360</p>
+    <h2>Catálogo de tecnología</h2>
+    <p class="bajada">Elige tus productos, arma tu carrito y confirma el pedido: lo verás al instante en tus pedidos y en la analítica en vivo.</p>
+  </div>
+  <input class="buscador" type="search" placeholder="Buscar productos…" aria-label="Buscar productos"
+         [value]="busqueda()" (input)="busqueda.set($any($event.target).value)" />
+</section>
+
+<div class="chips" role="group" aria-label="Filtrar por categoría">
+  <button class="chip" [class.activo]="!categoria()" (click)="categoria.set('')">Todos</button>
+  @for (c of categorias(); track c) {
+    <button class="chip" [class.activo]="categoria() === c" (click)="categoria.set(c)">{{ c }}</button>
+  }
+</div>
+
+@if (error()) {
+  <div class="error">{{ error() }}</div>
+}
+
+<div class="tienda">
+  <div class="grilla">
+    @if (cargando()) {
+      <div class="vacio">Cargando catálogo…</div>
+    }
+    @for (p of filtrados(); track p.id) {
+      <article class="producto">
+        <div [class]="'visual ' + estilo(p.categoria)">
+          <span class="icono" aria-hidden="true">{{ p.icono }}</span>
+          @if (p.destacado) {
+            <span class="destacado">Destacado</span>
+          }
+        </div>
+        <div class="cuerpo">
+          <p class="categoria">{{ p.categoria }}</p>
+          <h3>{{ p.nombre }}</h3>
+          <p class="descripcion">{{ p.descripcion }}</p>
+          <div class="pie">
+            <div>
+              <p class="precio">{{ formato(p.precio) }}</p>
+              @if (cantidadEnCarrito(p.id)) {
+                <p class="stock en-carrito">{{ cantidadEnCarrito(p.id) }} en tu carrito</p>
+              } @else {
+                <p class="stock" [class.bajo]="p.stock <= 15">
+                  {{ p.stock > 0 ? (p.stock <= 15 ? 'Quedan ' + p.stock : 'En stock') : 'Agotado' }}
+                </p>
+              }
+            </div>
+            <button (click)="agregar(p)" [disabled]="cantidadEnCarrito(p.id) >= p.stock">Agregar</button>
+          </div>
+        </div>
+      </article>
+    }
+    @if (!cargando() && !filtrados().length && !error()) {
+      <div class="vacio">No hay productos que coincidan con la búsqueda.</div>
+    }
+  </div>
+
+  <aside class="carrito card">
+    <h3>Tu carrito <span class="contador">{{ unidades() }}</span></h3>
+
+    @if (exito()) {
+      <div class="ok">{{ exito() }} <a routerLink="/pedidos">Ver pedidos</a></div>
+    }
+
+    @if (!carrito().length) {
+      <p class="vacio">Tu carrito está vacío. Agrega productos desde el catálogo.</p>
+    } @else {
+      <ul class="lineas">
+        @for (l of carrito(); track l.producto.id) {
+          <li>
+            <span class="mini" aria-hidden="true">{{ l.producto.icono }}</span>
+            <div class="detalle">
+              <strong>{{ l.producto.nombre }}</strong>
+              <span>{{ formato(l.producto.precio * l.cantidad) }}</span>
+            </div>
+            <div class="cantidad">
+              <button class="secundario" (click)="quitar(l.producto.id)" aria-label="Quitar una unidad">−</button>
+              <span>{{ l.cantidad }}</span>
+              <button class="secundario" (click)="agregar(l.producto)" [disabled]="l.cantidad >= l.producto.stock"
+                      aria-label="Agregar una unidad">+</button>
+            </div>
+            <button class="quitar" (click)="eliminar(l.producto.id)" aria-label="Eliminar del carrito">✕</button>
+          </li>
+        }
+      </ul>
+
+      <div class="datos">
+        <label>Nombre
+          <input [value]="nombre()" (input)="nombre.set($any($event.target).value)" autocomplete="name" maxlength="100" />
+        </label>
+        <label>Email
+          <input type="email" [value]="email()" (input)="email.set($any($event.target).value)" autocomplete="email" maxlength="150" />
+        </label>
+      </div>
+
+      <div class="total">
+        <span>Total</span>
+        <strong>{{ formato(total()) }}</strong>
+      </div>
+      <button class="confirmar" (click)="confirmar()" [disabled]="enviando()">
+        {{ enviando() ? 'Confirmando…' : 'Confirmar pedido' }}
+      </button>
+    }
+  </aside>
+</div>

@@ -4,6 +4,7 @@ import { API_SCOPE } from '../config';
 import { obtenerRoles } from '../auth/roles';
 import { Pedido, PedidosService } from '../services/pedidos.service';
 import { LIMITES, esEstadoFinal, mensajeDeError, validarPedido } from './validacion';
+import { formatoCLP } from '../catalogo/carrito';
 
 @Component({
   selector: 'app-pedidos',
@@ -21,6 +22,7 @@ export class Pedidos implements OnInit {
   readonly scopes = signal<string[]>([]);
   readonly limites = LIMITES;
   readonly esEstadoFinal = esEstadoFinal;
+  readonly formato = formatoCLP;
 
   get esAdmin(): boolean {
     return this.roles().includes('Admin');

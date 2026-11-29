@@ -1,45 +1,62 @@
 .barra {
-  background: var(--azul);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(100deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
   color: white;
   padding: 0 32px;
-  height: 64px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  gap: 16px;
+  box-shadow: 0 4px 18px rgba(30, 27, 75, 0.25);
 }
-.logo { font-size: 22px; font-weight: 700; margin: 0; }
-.logo span { color: #93c5fd; }
-
-nav { display: flex; gap: 8px; }
-nav a {
-  color: #dbeafe;
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: 8px;
-}
-nav a:hover { background: rgba(255, 255, 255, 0.12); }
-nav a.activo { background: rgba(255, 255, 255, 0.2); color: white; }
-
-.sesion { display: flex; align-items: center; gap: 12px; }
-.usuario {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-}
-.avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #93c5fd;
-  color: var(--azul);
-  font-weight: 700;
+.logo { font-size: 23px; font-weight: 800; margin: 0; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+.logo .marca {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fbbf24, #f472b6);
+  color: #1e1b4b;
+  font-size: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.barra button { background: rgba(255, 255, 255, 0.15); }
-.barra button:hover { background: rgba(255, 255, 255, 0.3); }
+.logo span.num { color: #fcd34d; }
 
-main { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav a {
+  color: #ddd6fe;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+nav a:hover { background: rgba(255, 255, 255, 0.12); color: white; }
+nav a.activo { background: white; color: #4c1d95; }
+
+.sesion { display: flex; align-items: center; gap: 12px; }
+.usuario { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24, #f472b6);
+  color: #1e1b4b;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.barra button { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); }
+.barra button:hover { background: rgba(255, 255, 255, 0.28); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; }
+
+@media (max-width: 900px) {
+  .barra { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+  .usuario span { display: none; }
+}

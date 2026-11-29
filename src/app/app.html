@@ -1,9 +1,10 @@
 <header class="barra">
-  <h1 class="logo">Pedidos<span>360</span></h1>
+  <h1 class="logo"><span class="marca" aria-hidden="true">🛒</span><span>Pedidos<span class="num">360</span></span></h1>
 
   <nav>
     <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
     @if (loginDisplay()) {
+      <a routerLink="/catalogo" routerLinkActive="activo">Catálogo</a>
       <a routerLink="/pedidos" routerLinkActive="activo">Pedidos</a>
       <a routerLink="/analitica" routerLinkActive="activo">Analítica en vivo</a>
     }
