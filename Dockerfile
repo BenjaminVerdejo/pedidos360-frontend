@@ -5,7 +5,13 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npm run build
+# BUILD_CONFIG=production,cloud genera el frontend que llama al API Gateway (endpoints.cloud.ts)
+ARG BUILD_CONFIG=production
+# URL del API Gateway (sin "/" final): se escribe en endpoints.cloud.ts al compilar para la nube
+ARG API_GATEWAY_URL=""
+RUN if [ -n "$API_GATEWAY_URL" ]; then \
+      sed -i "s#https://REEMPLAZAR.execute-api.us-east-1.amazonaws.com#${API_GATEWAY_URL}#" src/app/endpoints.cloud.ts; \
+    fi && npx ng build --configuration "$BUILD_CONFIG"
 
 # ---------- Etapa 2: servidor web sin privilegios ----------
 # nginx-unprivileged: corre con usuario no root y escucha en el puerto 8080.

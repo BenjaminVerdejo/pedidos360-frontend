@@ -57,6 +57,14 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "cloud": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/endpoints.ts",
+                  "with": "src/app/endpoints.cloud.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
