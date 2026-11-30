@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "ng test --watch=false --coverage",
-    "audit:seguridad": "npm audit --audit-level=high"
+    "audit:seguridad": "npm audit --audit-level=high",
+    "build:cloud": "ng build --configuration production,cloud"
   },
   "private": true,
   "packageManager": "npm@11.12.1",
